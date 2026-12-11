@@ -1,0 +1,34 @@
+from collections import deque
+
+class Solution:
+    def orangesRotting(self, grid: List[List[int]]) -> int:
+        # healthy banana doesnt touch rotten fruit
+        q = deque()
+        ROWS = len(grid)
+        COLS = len(grid[0])
+        elapsed = 0
+        directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+
+        for r in range(ROWS):
+            for c in range(COLS):
+                if grid[r][c] == 2:
+                    q.append((r, c))
+
+        while q:
+            changed = False
+            for _ in range(len(q)):
+                r, c = q.popleft()
+                for dr, dc in directions:
+                    nr, nc = r + dr, c + dc
+                    if (0 <= nr < ROWS and 0 <= nc < COLS and grid[nr][nc] == 1):
+                        grid[nr][nc] = 2
+                        q.append((nr, nc))
+                        changed = True
+            if changed: elapsed += 1
+        
+        for r in range(ROWS):
+            for c in range(COLS):
+                if grid[r][c] == 1:
+                    return -1
+
+        return elapsed
